@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSphere - Frontend Code Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.8em;
+            color: #1e40af;
+            margin: 50px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3b82f6;
+        }
+        
+        .project-info {
+            background: #eff6ff;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 40px;
+            border-radius: 5px;
+        }
+        
+        .project-info h2 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+        
+        .project-info p {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        .snippet {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .snippet-header {
+            background: #1e40af;
+            color: white;
+            padding: 15px;
+            border-radius: 5px 5px 0 0;
+            margin-bottom: 0;
+        }
+        
+        .snippet-header h3 {
+            margin: 0;
+            font-size: 1.3em;
+        }
+        
+        .snippet-description {
+            background: #dbeafe;
+            padding: 12px 15px;
+            border-left: 4px solid #3b82f6;
+            font-size: 0.95em;
+            color: #1e40af;
+        }
+        
+        .code-container {
+            background: #f8fafc;
+            color: #1e293b;
+            padding: 15px;
+            border-radius: 0 0 5px 5px;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+        
+        .keyword { color: #d946ef; font-weight: bold; }
+        .string { color: #16a34a; }
+        .comment { color: #64748b; font-style: italic; }
+        .number { color: #ea580c; }
+        .function { color: #0369a1; }
+        
+        .toc {
+            background: #eff6ff;
+            padding: 20px;
+            border: 2px solid #3b82f6;
+            border-radius: 5px;
+            margin-bottom: 40px;
+        }
+        
+        .toc h2 {
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+        
+        .toc ol {
+            margin-left: 20px;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+            color: #1e3a8a;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            margin-right: 5px;
+        }
+        
+        code {
+            white-space: pre-wrap;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .snippet {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>⚛️ FRONTEND CODE REPORT</h1>
+            <p>VoteSphere - React 19 + Vite + Tailwind CSS</p>
+        </div>
+        
+        <!-- Project Info -->
+        <div class="project-info">
+            <h2>📋 Frontend Stack</h2>
+            <p><span class="badge">React 19</span><span class="badge">Vite</span><span class="badge">Tailwind CSS</span><span class="badge">React Router</span></p>
+            <p><strong>State Management:</strong> React Context API</p>
+            <p><strong>HTTP Client:</strong> Axios with Interceptors</p>
+            <p><strong>Animations:</strong> Framer Motion</p>
+            <p><strong>Charts:</strong> Recharts for visualizations</p>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📑 Frontend Pages (6 Snippets)</h2>
+            <ol>
+                <li>Home Page - Landing & Elections Overview</li>
+                <li>Login Page - Authentication Form</li>
+                <li>Dashboard Page - User Voting Dashboard</li>
+                <li>Admin Page - Election Management Panel</li>
+                <li>Election Details Page - Voting Interface</li>
+                <li>API Service - Axios with JWT Interceptor</li>
+            </ol>
+        </div>
+        
+        <h2 class="section-title">🎨 FRONTEND PAGES & SERVICES</h2>
+        
+        <!-- Snippet 1: Home Page -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>1️⃣ Home Page - Landing & Elections Overview</h3>
+            </div>
+            <div class="snippet-description">
+                <span class="badge">File:</span> <code>src/pages/Home.jsx</code><br>
+                Landing page with hero section, election statistics, and quick navigation. Displays active/completed elections and live results links.
+            </div>
+            <div class="code-container">
+<code><span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> { Link } <span class="keyword">from</span> <span class="string">"react-router-dom"</span>;
+<span class="keyword">import</span> { motion } <span class="keyword">from</span> <span class="string">"framer-motion"</span>;
+<span class="keyword">import</span> useAuth <span class="keyword">from</span> <span class="string">"../hooks/useAuth"</span>;
+<span class="keyword">import</span> useElections <span class="keyword">from</span> <span class="string">"../hooks/useElections"</span>;
+
+<span class="keyword">const</span> <span class="function">Home</span> = () => {
+  <span class="keyword">const</span> { isAuthenticated } = <span class="function">useAuth</span>();
+  <span class="keyword">const</span> { elections, loading } = <span class="function">useElections</span>();
+
+  <span class="comment">// Filter and calculate election statistics</span>
+  <span class="keyword">const</span> activeElections = elections.filter(
+    (election) => election.status === <span class="string">"Active"</span>
+  );
+  <span class="keyword">const</span> completedElections = elections.filter(
+    (election) => election.status === <span class="string">"Ended"</span>
+  );
+  <span class="keyword">const</span> totalVotes = elections.reduce(
+    (sum, election) =>
+      sum +
+      election.candidates.reduce(
+        (candidateSum, candidate) => candidateSum + candidate.votes,
+        <span class="number">0</span>
+      ),
+    <span class="number">0</span>
+  );
+
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span> className=<span class="string">"space-y-16 pb-20"</span>&gt;
+      <span class="comment">// Hero Section</span>
+      &lt;section className=<span class="string">"bg-gradient-to-br from-primary-50 via-white to-sky-50 py-16"</span>&gt;
+        &lt;<span class="keyword">div</span> className=<span class="string">"container-app grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]"</span>&gt;
+          &lt;<span class="keyword">div</span> className=<span class="string">"space-y-6"</span>&gt;
+            &lt;span className=<span class="string">"inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-primary-700 shadow-sm"</span>&gt;
+              Secure • Transparent • Modern
+            &lt;/span&gt;
+            &lt;h1 className=<span class="string">"text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl"</span>&gt;
+              Run elections with &lt;span className=<span class="string">"gradient-text"</span>&gt;clarity&lt;/span&gt; and confidence.
+            &lt;/h1&gt;
+            &lt;p className=<span class="string">"text-base text-slate-600"</span>&gt;
+              VoteSphere helps communities launch secure elections with real-time results and delightful UX.
+            &lt;/p&gt;
+            
+            <span class="comment">// CTA Buttons</span>
+            &lt;<span class="keyword">div</span> className=<span class="string">"flex flex-wrap gap-3"</span>&gt;
+              &lt;Link to={isAuthenticated ? <span class="string">"/dashboard"</span> : <span class="string">"/signup"</span>}&gt;
+                &lt;Button size=<span class="string">"lg"</span>&gt;Get started&lt;/Button&gt;
+              &lt;/Link&gt;
+              &lt;Link to={liveResultsLink}&gt;
+                &lt;Button
+                  variant=<span class="string">"secondary"</span>
+                  size=<span class="string">"lg"</span>
+                  disabled={!activeElections.length}
+                &gt;
+                  View live results
+                &lt;/Button&gt;
+              &lt;/Link&gt;
+            &lt;/<span class="keyword">div</span>&gt;
+          &lt;/<span class="keyword">div</span>&gt;
+        &lt;/<span class="keyword">div</span>&gt;
+      &lt;/section&gt;
+
+      <span class="comment">// Stats Section</span>
+      &lt;section className=<span class="string">"grid gap-6 md:grid-cols-3"</span>&gt;
+        {[
+          { label: <span class="string">"Active Elections"</span>, value: activeElections.length },
+          { label: <span class="string">"Total Votes"</span>, value: totalVotes },
+          { label: <span class="string">"Completed"</span>, value: completedElections.length },
+        ].map((stat) => (
+          &lt;motion.div key={stat.label} className=<span class="string">"card p-6"</span>&gt;
+            &lt;p className=<span class="string">"text-sm text-slate-500"</span>&gt;{stat.label}&lt;/p&gt;
+            &lt;p className=<span class="string">"text-3xl font-bold text-primary-600"</span>&gt;{stat.value}&lt;/p&gt;
+          &lt;/motion.div&gt;
+        ))}
+      &lt;/section&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+};</code>
+            </div>
+        </div>
+        
+        <!-- Snippet 2: Login Page -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>2️⃣ Login Page - Authentication Form</h3>
+            </div>
+            <div class="snippet-description">
+                <span class="badge">File:</span> <code>src/pages/Login.jsx</code><br>
+                User authentication form with validation, error handling, and status feedback. Integrates with useAuth hook.
+            </div>
+            <div class="code-container">
+<code><span class="keyword">import</span> React, { useMemo, useState } <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> { useNavigate, Link } <span class="keyword">from</span> <span class="string">"react-router-dom"</span>;
+<span class="keyword">import</span> InputField <span class="keyword">from</span> <span class="string">"../components/InputField"</span>;
+<span class="keyword">import</span> Button <span class="keyword">from</span> <span class="string">"../components/Button"</span>;
+<span class="keyword">import</span> useAuth <span class="keyword">from</span> <span class="string">"../hooks/useAuth"</span>;
+<span class="keyword">import</span> useUI <span class="keyword">from</span> <span class="string">"../hooks/useUI"</span>;
+
+<span class="keyword">const</span> <span class="function">Login</span> = () => {
+  <span class="keyword">const</span> navigate = <span class="function">useNavigate</span>();
+  <span class="keyword">const</span> { login } = <span class="function">useAuth</span>();
+  <span class="keyword">const</span> { addToast } = <span class="function">useUI</span>();
+
+  <span class="comment">// Form state management</span>
+  <span class="keyword">const</span> [formValues, setFormValues] = useState({
+    email: <span class="string">""</span>,
+    password: <span class="string">""</span>,
+  });
+  <span class="keyword">const</span> [errors, setErrors] = useState({});
+  <span class="keyword">const</span> [submitting, setSubmitting] = useState(<span class="keyword">false</span>);
+  <span class="keyword">const</span> [showPassword, setShowPassword] = useState(<span class="keyword">false</span>);
+
+  <span class="comment">// Validate form before submission</span>
+  <span class="keyword">const</span> formValid = useMemo(() => {
+    <span class="keyword">return</span> (
+      formValues.email.trim() &&
+      formValues.password.trim().length >= <span class="number">6</span>
+    );
+  }, [formValues]);
+
+  <span class="keyword">const</span> <span class="function">handleChange</span> = (event) => {
+    <span class="keyword">const</span> { name, value } = event.target;
+    <span class="function">setFormValues</span>((prev) => ({ ...prev, [name]: value }));
+    <span class="function">setErrors</span>((prev) => ({ ...prev, [name]: <span class="string">""</span> }));
+  };
+
+  <span class="keyword">const</span> <span class="function">validate</span> = () => {
+    <span class="keyword">const</span> nextErrors = {};
+    <span class="keyword">if</span> (!formValues.email || !formValues.email.includes(<span class="string">"@"</span>)) {
+      nextErrors.email = <span class="string">"Enter a valid email address."</span>;
+    }
+    <span class="keyword">if</span> (!formValues.password || formValues.password.length < <span class="number">6</span>) {
+      nextErrors.password = <span class="string">"Password must be at least 6 characters."</span>;
+    }
+    <span class="function">setErrors</span>(nextErrors);
+    <span class="keyword">return</span> Object.keys(nextErrors).length === <span class="number">0</span>;
+  };
+
+  <span class="keyword">const</span> <span class="function">handleSubmit</span> = <span class="keyword">async</span> (event) => {
+    event.preventDefault();
+    <span class="keyword">if</span> (!<span class="function">validate</span>()) <span class="keyword">return</span>;
+
+    <span class="function">setSubmitting</span>(<span class="keyword">true</span>);
+    <span class="keyword">const</span> result = <span class="keyword">await</span> <span class="function">login</span>(formValues);
+
+    <span class="keyword">if</span> (!result.success) {
+      <span class="function">setSubmitting</span>(<span class="keyword">false</span>);
+      <span class="function">addToast</span>(result.message, <span class="string">"error"</span>);
+      <span class="keyword">return</span>;
+    }
+
+    <span class="function">addToast</span>(<span class="string">"Welcome back! You are signed in."</span>, <span class="string">"success"</span>);
+    <span class="function">setTimeout</span>(() => {
+      <span class="function">setSubmitting</span>(<span class="keyword">false</span>);
+      <span class="function">navigate</span>(<span class="string">"/dashboard"</span>);
+    }, <span class="number">500</span>);
+  };
+
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span> className=<span class="string">"min-h-[calc(100vh-8rem)] bg-slate-50 py-16"</span>&gt;
+      &lt;form onSubmit={<span class="function">handleSubmit</span>} className=<span class="string">"card space-y-4 p-6"</span>&gt;
+        &lt;InputField
+          label=<span class="string">"Email"</span>
+          type=<span class="string">"email"</span>
+          name=<span class="string">"email"</span>
+          value={formValues.email}
+          onChange={<span class="function">handleChange</span>}
+          error={errors.email}
+        /&gt;
+        &lt;InputField
+          label=<span class="string">"Password"</span>
+          type={showPassword ? <span class="string">"text"</span> : <span class="string">"password"</span>}
+          name=<span class="string">"password"</span>
+          value={formValues.password}
+          onChange={<span class="function">handleChange</span>}
+          error={errors.password}
+        /&gt;
+        &lt;Button type=<span class="string">"submit"</span> disabled={!formValid || submitting} size=<span class="string">"lg"</span>&gt;
+          {submitting ? <span class="string">"Signing in..."</span> : <span class="string">"Sign in"</span>}
+        &lt;/Button&gt;
+      &lt;/form&gt;
+      &lt;p className=<span class="string">"mt-4 text-center text-sm"</span>&gt;
+        Don't have an account? &lt;Link to=<span class="string">"/signup"</span>&gt;Create one&lt;/Link&gt;
+      &lt;/p&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+};</code>
+            </div>
+        </div>
+        
+        <!-- Snippet 3: Dashboard Page -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>3️⃣ Dashboard Page - User Voting Dashboard</h3>
+            </div>
+            <div class="snippet-description">
+                <span class="badge">File:</span> <code>src/pages/Dashboard.jsx</code><br>
+                User dashboard displaying participation statistics, active elections, completed elections, and user voting history.
+            </div>
+            <div class="code-container">
+<code><span class="keyword">import</span> React <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> { Link } <span class="keyword">from</span> <span class="string">"react-router-dom"</span>;
+<span class="keyword">import</span> useAuth <span class="keyword">from</span> <span class="string">"../hooks/useAuth"</span>;
+<span class="keyword">import</span> useElections <span class="keyword">from</span> <span class="string">"../hooks/useElections"</span>;
+
+<span class="keyword">const</span> <span class="function">Dashboard</span> = () => {
+  <span class="keyword">const</span> { user, isAuthenticated } = <span class="function">useAuth</span>();
+  <span class="keyword">const</span> { loading, elections, getUserElections, userVotes } = <span class="function">useElections</span>();
+
+  <span class="comment">// Filter elections by status and user participation</span>
+  <span class="keyword">const</span> participated = <span class="function">getUserElections</span>();
+  <span class="keyword">const</span> activeElections = elections.filter(
+    (election) => election.status === <span class="string">"Active"</span>
+  );
+  <span class="keyword">const</span> completedElections = elections.filter(
+    (election) => election.status === <span class="string">"Ended"</span>
+  );
+
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span> className=<span class="string">"space-y-10"</span>&gt;
+      <span class="comment">// Welcome Header</span>
+      &lt;<span class="keyword">div</span> className=<span class="string">"flex flex-wrap items-center justify-between gap-4"</span>&gt;
+        &lt;<span class="keyword">div</span>&gt;
+          &lt;p className=<span class="string">"text-xs uppercase text-slate-400"</span>&gt;User dashboard&lt;/p&gt;
+          &lt;h1 className=<span class="string">"mt-2 text-3xl font-semibold text-slate-900"</span>&gt;
+            Welcome{isAuthenticated ? `, ${user?.name ?? <span class="string">"Voter"</span>}` : <span class="string">""</span>}
+          &lt;/h1&gt;
+          &lt;p className=<span class="string">"mt-2 text-sm text-slate-600"</span>&gt;
+            Track your participation and review elections.
+          &lt;/p&gt;
+        &lt;/<span class="keyword">div</span>&gt;
+      &lt;/<span class="keyword">div</span>&gt;
+
+      <span class="comment">// Authentication Check</span>
+      {!isAuthenticated ? (
+        &lt;<span class="keyword">div</span> className=<span class="string">"card space-y-4 p-6"</span>&gt;
+          &lt;h2 className=<span class="string">"text-xl font-semibold"</span>&gt;
+            Sign in to view your dashboard
+          &lt;/h2&gt;
+          &lt;p className=<span class="string">"text-sm text-slate-600"</span>&gt;
+            Voting is available for authenticated users.
+          &lt;/p&gt;
+          &lt;<span class="keyword">div</span> className=<span class="string">"flex flex-wrap gap-3"</span>&gt;
+            &lt;Link to=<span class="string">"/login"</span>&gt;
+              &lt;Button size=<span class="string">"lg"</span>&gt;Login&lt;/Button&gt;
+            &lt;/Link&gt;
+            &lt;Link to=<span class="string">"/signup"</span>&gt;
+              &lt;Button variant=<span class="string">"secondary"</span> size=<span class="string">"lg"</span>&gt;
+                Create account
+              &lt;/Button&gt;
+            &lt;/Link&gt;
+          &lt;/<span class="keyword">div</span>&gt;
+        &lt;/<span class="keyword">div</span>&gt;
+      ) : <span class="keyword">null</span>}
+
+      <span class="comment">// Statistics Cards</span>
+      &lt;section className=<span class="string">"grid gap-6 md:grid-cols-3"</span>&gt;
+        {[
+          {
+            label: <span class="string">"Active elections"</span>,
+            value: activeElections.length,
+            accent: <span class="string">"from-primary-600 to-sky-500"</span>,
+          },
+          {
+            label: <span class="string">"Completed elections"</span>,
+            value: completedElections.length,
+            accent: <span class="string">"from-emerald-500 to-teal-400"</span>,
+          },
+          {
+            label: <span class="string">"Participated elections"</span>,
+            value: participated.length,
+            accent: <span class="string">"from-indigo-500 to-purple-500"</span>,
+          },
+        ].map((stat) => (
+          &lt;<span class="keyword">div</span> key={stat.label} className=<span class="string">"card p-6"</span>&gt;
+            &lt;<span class="keyword">div</span> className={`h-2 w-20 rounded-full bg-gradient-to-r ${stat.accent}`} /&gt;
+            &lt;p className=<span class="string">"mt-4 text-sm text-slate-600"</span>&gt;{stat.label}&lt;/p&gt;
+            &lt;p className=<span class="string">"text-3xl font-bold text-slate-900"</span>&gt;{stat.value}&lt;/p&gt;
+          &lt;/<span class="keyword">div</span>&gt;
+        ))}
+      &lt;/section&gt;
+
+      <span class="comment">// Elections List</span>
+      &lt;section className=<span class="string">"card p-6"</span>&gt;
+        &lt;h2 className=<span class="string">"text-xl font-semibold"</span>&gt;Active Elections&lt;/h2&gt;
+        {loading ? (
+          &lt;Skeleton /&gt;
+        ) : activeElections.length ? (
+          activeElections.map((election) => (
+            &lt;ElectionCard key={election.id} election={election} /&gt;
+          ))
+        ) : (
+          &lt;p className=<span class="string">"text-slate-600"</span>&gt;No active elections&lt;/p&gt;
+        )}
+      &lt;/section&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+};</code>
+            </div>
+        </div>
+        
+        <!-- Snippet 4: Admin Page -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>4️⃣ Admin Page - Election Management Panel</h3>
+            </div>
+            <div class="snippet-description">
+                <span class="badge">File:</span> <code>src/pages/Admin.jsx</code><br>
+                Admin panel for creating elections with multiple candidates, date scheduling, and election management. Form validation included.
+            </div>
+            <div class="code-container">
+<code><span class="keyword">import</span> React, { useMemo, useState } <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> useElections <span class="keyword">from</span> <span class="string">"../hooks/useElections"</span>;
+<span class="keyword">import</span> useUI <span class="keyword">from</span> <span class="string">"../hooks/useUI"</span>;
+<span class="keyword">import</span> InputField <span class="keyword">from</span> <span class="string">"../components/InputField"</span>;
+<span class="keyword">import</span> Button <span class="keyword">from</span> <span class="string">"../components/Button"</span>;
+
+<span class="keyword">const</span> <span class="function">Admin</span> = () => {
+  <span class="keyword">const</span> { elections, fetchElections } = <span class="function">useElections</span>();
+  <span class="keyword">const</span> { addToast } = <span class="function">useUI</span>();
+
+  <span class="comment">// Form state for creating election</span>
+  <span class="keyword">const</span> [formValues, setFormValues] = useState({
+    title: <span class="string">""</span>,
+    description: <span class="string">""</span>,
+    startDate: <span class="string">""</span>,
+    endDate: <span class="string">""</span>,
+    isActive: <span class="keyword">true</span>,
+  });
+
+  <span class="comment">// Candidates management</span>
+  <span class="keyword">const</span> [candidates, setCandidates] = useState([
+    { name: <span class="string">""</span>, description: <span class="string">""</span>, image: <span class="string">""</span> },
+    { name: <span class="string">""</span>, description: <span class="string">""</span>, image: <span class="string">""</span> },
+  ]);
+
+  <span class="keyword">const</span> [submitting, setSubmitting] = useState(<span class="keyword">false</span>);
+
+  <span class="comment">// Calculate election statistics</span>
+  <span class="keyword">const</span> stats = useMemo(() => {
+    <span class="keyword">return</span> {
+      total: elections.length,
+      active: elections.filter((e) => e.status === <span class="string">"Active"</span>).length,
+      completed: elections.filter((e) => e.status === <span class="string">"Ended"</span>).length,
+    };
+  }, [elections]);
+
+  <span class="keyword">const</span> <span class="function">handleChange</span> = (event) => {
+    <span class="keyword">const</span> { name, value, type, checked } = event.target;
+    <span class="function">setFormValues</span>((prev) => ({
+      ...prev,
+      [name]: type === <span class="string">"checkbox"</span> ? checked : value,
+    }));
+  };
+
+  <span class="keyword">const</span> <span class="function">handleCandidateChange</span> = (index, field, value) => {
+    <span class="function">setCandidates</span>((prev) => {
+      <span class="keyword">const</span> next = [...prev];
+      next[index] = { ...next[index], [field]: value };
+      <span class="keyword">return</span> next;
+    });
+  };
+
+  <span class="keyword">const</span> <span class="function">addCandidate</span> = () => {
+    <span class="function">setCandidates</span>((prev) => [
+      ...prev,
+      { name: <span class="string">""</span>, description: <span class="string">""</span>, image: <span class="string">""</span> },
+    ]);
+  };
+
+  <span class="keyword">const</span> <span class="function">removeCandidate</span> = (index) => {
+    <span class="keyword">if</span> (candidates.length <= <span class="number">2</span>) {
+      <span class="function">addToast</span>(<span class="string">"Minimum 2 candidates required"</span>, <span class="string">"warning"</span>);
+      <span class="keyword">return</span>;
+    }
+    <span class="function">setCandidates</span>((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  <span class="keyword">const</span> <span class="function">handleSubmit</span> = <span class="keyword">async</span> (event) => {
+    event.preventDefault();
+    <span class="function">setSubmitting</span>(<span class="keyword">true</span>);
+
+    <span class="keyword">const</span> electionData = {
+      ...formValues,
+      candidates: candidates.map((c) => ({
+        name: c.name.trim(),
+        description: c.description.trim(),
+        image: c.image.trim(),
+      })),
+    };
+
+    <span class="comment">// Submit election creation API call</span>
+    <span class="keyword">try</span> {
+      <span class="keyword">await</span> api.post(<span class="string">"/elections"</span>, electionData);
+      <span class="function">addToast</span>(<span class="string">"Election created successfully!"</span>, <span class="string">"success"</span>);
+      <span class="keyword">await</span> <span class="function">fetchElections</span>();
+      
+      <span class="comment">// Reset form</span>
+      <span class="function">setFormValues</span>({
+        title: <span class="string">""</span>,
+        description: <span class="string">""</span>,
+        startDate: <span class="string">""</span>,
+        endDate: <span class="string">""</span>,
+        isActive: <span class="keyword">true</span>,
+      });
+      <span class="function">setCandidates</span>([
+        { name: <span class="string">""</span>, description: <span class="string">""</span>, image: <span class="string">""</span> },
+        { name: <span class="string">""</span>, description: <span class="string">""</span>, image: <span class="string">""</span> },
+      ]);
+    } <span class="keyword">catch</span> (error) {
+      <span class="function">addToast</span>(error.message, <span class="string">"error"</span>);
+    } <span class="keyword">finally</span> {
+      <span class="function">setSubmitting</span>(<span class="keyword">false</span>);
+    }
+  };
+
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span> className=<span class="string">"space-y-10"</span>&gt;
+      &lt;h1 className=<span class="string">"text-3xl font-semibold"</span>&gt;Admin Dashboard&lt;/h1&gt;
+
+      <span class="comment">// Stats Cards</span>
+      &lt;section className=<span class="string">"grid gap-6 md:grid-cols-3"</span>&gt;
+        &lt;StatCard label=<span class="string">"Total Elections"</span> value={stats.total} /&gt;
+        &lt;StatCard label=<span class="string">"Active"</span> value={stats.active} /&gt;
+        &lt;StatCard label=<span class="string">"Completed"</span> value={stats.completed} /&gt;
+      &lt;/section&gt;
+
+      <span class="comment">// Create Election Form</span>
+      &lt;form onSubmit={<span class="function">handleSubmit</span>} className=<span class="string">"card space-y-6 p-6"</span>&gt;
+        &lt;InputField
+          label=<span class="string">"Election Title"</span>
+          name=<span class="string">"title"</span>
+          value={formValues.title}
+          onChange={<span class="function">handleChange</span>}
+        /&gt;
+        &lt;InputField
+          label=<span class="string">"Description"</span>
+          name=<span class="string">"description"</span>
+          value={formValues.description}
+          onChange={<span class="function">handleChange</span>}
+        /&gt;
+
+        <span class="comment">// Candidates Section</span>
+        &lt;section className=<span class="string">"border-t pt-6"</span>&gt;
+          &lt;h3 className=<span class="string">"text-lg font-semibold mb-4"</span>&gt;Candidates&lt;/h3&gt;
+          {candidates.map((candidate, idx) => (
+            &lt;<span class="keyword">div</span> key={idx} className=<span class="string">"mb-4 frame p-4"</span>&gt;
+              &lt;InputField
+                label=<span class="string">"Name"</span>
+                value={candidate.name}
+                onChange={(e) => <span class="function">handleCandidateChange</span>(idx, <span class="string">"name"</span>, e.target.value)}
+              /&gt;
+              &lt;Button onClick={() => <span class="function">removeCandidate</span>(idx)}&gt;
+                Remove
+              &lt;/Button&gt;
+            &lt;/<span class="keyword">div</span>&gt;
+          ))}
+          &lt;Button type=<span class="string">"button"</span> onClick={<span class="function">addCandidate</span>}&gt;
+            Add Candidate
+          &lt;/Button&gt;
+        &lt;/section&gt;
+
+        &lt;Button type=<span class="string">"submit"</span> disabled={submitting}&gt;
+          {submitting ? <span class="string">"Creating..."</span> : <span class="string">"Create Election"</span>}
+        &lt;/Button&gt;
+      &lt;/form&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+};</code>
+            </div>
+        </div>
+        
+        <!-- Snippet 5: Election Details Page -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>5️⃣ Election Details Page - Voting Interface</h3>
+            </div>
+            <div class="snippet-description">
+                <span class="badge">File:</span> <code>src/pages/ElectionDetails.jsx</code><br>
+                Detailed election view with candidate selection, vote confirmation modal, and real-time voting functionality.
+            </div>
+            <div class="code-container">
+<code><span class="keyword">import</span> React, { useEffect, useState } <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> { useParams } <span class="keyword">from</span> <span class="string">"react-router-dom"</span>;
+<span class="keyword">import</span> useAuth <span class="keyword">from</span> <span class="string">"../hooks/useAuth"</span>;
+<span class="keyword">import</span> useElections <span class="keyword">from</span> <span class="string">"../hooks/useElections"</span>;
+<span class="keyword">import</span> useUI <span class="keyword">from</span> <span class="string">"../hooks/useUI"</span>;
+<span class="keyword">import</span> CandidateCard <span class="keyword">from</span> <span class="string">"../components/CandidateCard"</span>;
+<span class="keyword">import</span> Modal <span class="keyword">from</span> <span class="string">"../components/Modal"</span>;
+<span class="keyword">import</span> { formatDate } <span class="keyword">from</span> <span class="string">"../utils/format"</span>;
+
+<span class="keyword">const</span> <span class="function">ElectionDetails</span> = () => {
+  <span class="keyword">const</span> { id } = <span class="function">useParams</span>();
+  <span class="keyword">const</span> { isAuthenticated } = <span class="function">useAuth</span>();
+  <span class="keyword">const</span> {
+    elections,
+    loading,
+    getElectionById,
+    fetchElectionById,
+    vote,
+    hasVoted,
+    userVotes,
+  } = <span class="function">useElections</span>();
+  <span class="keyword">const</span> { addToast } = <span class="function">useUI</span>();
+
+  <span class="comment">// Local state</span>
+  <span class="keyword">const</span> [election, setElection] = useState(<span class="keyword">null</span>);
+  <span class="keyword">const</span> [selectedCandidateIndex, setSelectedCandidateIndex] = useState(<span class="keyword">null</span>);
+  <span class="keyword">const</span> [isModalOpen, setIsModalOpen] = useState(<span class="keyword">false</span>);
+
+  <span class="comment">// Fetch election data on mount</span>
+  useEffect(() => {
+    <span class="keyword">let</span> isMounted = <span class="keyword">true</span>;
+    <span class="keyword">const</span> existing = <span class="function">getElectionById</span>(id);
+
+    <span class="keyword">if</span> (existing) {
+      <span class="function">setElection</span>(existing);
+    } <span class="keyword">else</span> <span class="keyword">if</span> (id) {
+      <span class="keyword">const</span> <span class="function">loadElection</span> = <span class="keyword">async</span> () => {
+        <span class="keyword">const</span> fetched = <span class="keyword">await</span> <span class="function">fetchElectionById</span>(id);
+        <span class="keyword">if</span> (isMounted) {
+          <span class="function">setElection</span>(fetched);
+        }
+      };
+      <span class="function">loadElection</span>();
+    }
+
+    <span class="keyword">return</span> () => {
+      isMounted = <span class="keyword">false</span>;
+    };
+  }, [id, elections]);
+
+  <span class="keyword">const</span> alreadyVoted = <span class="function">hasVoted</span>(id);
+  <span class="keyword">const</span> votedCandidateIndex = userVotes[id];
+
+  <span class="keyword">const</span> <span class="function">handleOpenModal</span> = () => {
+    <span class="keyword">if</span> (selectedCandidateIndex === <span class="keyword">null</span>) {
+      <span class="function">addToast</span>(<span class="string">"Select a candidate first"</span>, <span class="string">"warning"</span>);
+      <span class="keyword">return</span>;
+    }
+    <span class="function">setIsModalOpen</span>(<span class="keyword">true</span>);
+  };
+
+  <span class="keyword">const</span> <span class="function">handleConfirmVote</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">const</span> result = <span class="keyword">await</span> <span class="function">vote</span>(id, selectedCandidateIndex);
+    <span class="keyword">if</span> (!result.success) {
+      <span class="function">addToast</span>(result.message, <span class="string">"error"</span>);
+      <span class="function">setIsModalOpen</span>(<span class="keyword">false</span>);
+      <span class="keyword">return</span>;
+    }
+    <span class="function">addToast</span>(<span class="string">"Vote submitted successfully!"</span>, <span class="string">"success"</span>);
+    <span class="function">setIsModalOpen</span>(<span class="keyword">false</span>);
+  };
+
+  <span class="keyword">if</span> (loading) {
+    <span class="keyword">return</span> &lt;<span class="keyword">div</span> className=<span class="string">"p-6"</span>&gt;&lt;Skeleton /&gt;&lt;/<span class="keyword">div</span>&gt;;
+  }
+
+  <span class="keyword">if</span> (!election) {
+    <span class="keyword">return</span> &lt;<span class="keyword">div</span> className=<span class="string">"p-6 text-center"</span>&gt;Election not found&lt;/<span class="keyword">div</span>&gt;;
+  }
+
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span> className=<span class="string">"space-y-8"</span>&gt;
+      <span class="comment">// Election Header</span>
+      &lt;<span class="keyword">div</span> className=<span class="string">"card p-6"</span>&gt;
+        &lt;h1 className=<span class="string">"text-3xl font-semibold"</span>&gt;{election.title}&lt;/h1&gt;
+        &lt;p className=<span class="string">"mt-2 text-slate-600"</span>&gt;{election.description}&lt;/p&gt;
+        &lt;p className=<span class="string">"mt-4 text-sm text-slate-500"</span>&gt;
+          {<span class="function">formatDate</span>(election.startDate)} - {<span class="function">formatDate</span>(election.endDate)}
+        &lt;/p&gt;
+        {alreadyVoted && (
+          &lt;p className=<span class="string">"mt-2 rounded bg-green-50 p-2 text-sm text-green-700"</span>&gt;
+            You voted for: {election.candidates[votedCandidateIndex]?.name}
+          &lt;/p&gt;
+        )}
+      &lt;/<span class="keyword">div</span>&gt;
+
+      <span class="comment">// Candidate Selection</span>
+      &lt;section className=<span class="string">"grid gap-4 md:grid-cols-2 lg:grid-cols-3"</span>&gt;
+        {election.candidates.map((candidate, index) => (
+          &lt;CandidateCard
+            key={index}
+            candidate={candidate}
+            isSelected={selectedCandidateIndex === index}
+            onClick={() =&gt; setSelectedCandidateIndex(index)}
+            disabled={alreadyVoted || !isAuthenticated}
+          /&gt;
+        ))}
+      &lt;/section&gt;
+
+      <span class="comment">// Submit Vote Button</span>
+      {!alreadyVoted && isAuthenticated && (
+        &lt;Button onClick={<span class="function">handleOpenModal</span>} size=<span class="string">"lg"</span>&gt;
+          Submit Vote
+        &lt;/Button&gt;
+      )}
+
+      <span class="comment">// Confirmation Modal</span>
+      &lt;Modal isOpen={isModalOpen} onClose={() =&gt; <span class="function">setIsModalOpen</span>(<span class="keyword">false</span>)}&gt;
+        &lt;p className=<span class="string">"mb-4"</span>&gt;
+          Confirm vote for {election.candidates[selectedCandidateIndex]?.name}?
+        &lt;/p&gt;
+        &lt;<span class="keyword">div</span> className=<span class="string">"flex gap-4"</span>&gt;
+          &lt;Button onClick={<span class="function">handleConfirmVote</span>}&gt;Confirm&lt;/Button&gt;
+          &lt;Button variant=<span class="string">"secondary"</span> onClick={() =&gt; <span class="function">setIsModalOpen</span>(<span class="keyword">false</span>)}&gt;
+            Cancel
+          &lt;/Button&gt;
+        &lt;/<span class="keyword">div</span>&gt;
+      &lt;/Modal&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+};</code>
+            </div>
+        </div>
+        
+        <!-- Snippet 6: API Service -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>6️⃣ API Service - Axios with JWT Interceptor</h3>
+            </div>
+            <div class="snippet-description">
+                <span class="badge">File:</span> <code>src/services/api.js</code><br>
+                Centralized Axios instance with request interceptor for automatic JWT token attachment to all API calls.
+            </div>
+            <div class="code-container">
+<code"><span class="keyword">import</span> axios <span class="keyword">from</span> <span class="string">"axios"</span>;
+
+<span class="comment">// Environment-based API URL</span>
+<span class="keyword">const</span> API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || <span class="string">"http://localhost:5000/api"</span>;
+<span class="keyword">const</span> TOKEN_KEY = <span class="string">"votingapp-token"</span>;
+
+<span class="comment">// Create Axios instance with base configuration</span>
+<span class="keyword">const</span> api = axios.create({
+  baseURL: API_BASE_URL,
+  withCredentials: <span class="keyword">true</span>,
+});
+
+<span class="comment">// Request Interceptor: Attach JWT token to all requests</span>
+api.interceptors.request.use((config) => {
+  <span class="keyword">const</span> token = window.localStorage.getItem(TOKEN_KEY);
+  <span class="keyword">if</span> (token) {
+    <span class="comment">// Add Bearer token to Authorization header</span>
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  <span class="keyword">return</span> config;
+});
+
+<span class="comment">// Response Interceptor: Handle authentication errors</span>
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    <span class="keyword">if</span> (error.response?.status === <span class="number">401</span>) {
+      <span class="comment">// Clear token and redirect on auth failure</span>
+      window.localStorage.removeItem(TOKEN_KEY);
+      window.location.href = <span class="string">"/login"</span>;
+    }
+    <span class="keyword">return</span> Promise.reject(error);
+  }
+);
+
+<span class="comment">// Utility function to set/clear auth token</span>
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">setAuthToken</span> = (token) => {
+  <span class="keyword">if</span> (token) {
+    <span class="comment">// Save token to localStorage</span>
+    window.localStorage.setItem(TOKEN_KEY, token);
+    <span class="comment">// Optional: Set default header for all requests</span>
+    api.defaults.headers.common[<span class="string">"Authorization"</span>] = `Bearer ${token}`;
+  } <span class="keyword">else</span> {
+    <span class="comment">// Clear token from localStorage</span>
+    window.localStorage.removeItem(TOKEN_KEY);
+    <span class="comment">// Remove Authorization header</span>
+    <span class="keyword">delete</span> api.defaults.headers.common[<span class="string">"Authorization"</span>];
+  }
+};
+
+<span class="comment">// Usage Examples:</span>
+<span class="comment">// GET request: api.get("/elections")</span>
+<span class="comment">// POST request: api.post("/auth/register", { name, email, password })</span>
+<span class="comment">// PUT request: api.put("/elections/:id", { title, description })</span>
+<span class="comment">// DELETE request: api.delete("/elections/:id")</span>
+
+<span class="keyword">export</span> <span class="keyword">default</span> api;</code>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>VoteSphere Frontend - Code Analysis Report</p>
+            <p>© 2026 - All Rights Reserved</p>
+        </div>
+    </div>
+</body>
+</html>

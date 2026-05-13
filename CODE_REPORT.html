@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSphere - Code Snippets Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .project-info {
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 40px;
+            border-radius: 5px;
+        }
+        
+        .project-info h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .project-info p {
+            margin-bottom: 8px;
+        }
+        
+        .snippet {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .snippet-header {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 5px 5px 0 0;
+            margin-bottom: 0;
+        }
+        
+        .snippet-header h3 {
+            margin: 0;
+            font-size: 1.3em;
+        }
+        
+        .snippet-description {
+            background: #f0f0f0;
+            padding: 12px 15px;
+            border-left: 4px solid #667eea;
+            font-size: 0.95em;
+            color: #555;
+        }
+        
+        .code-container {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 0 0 5px 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        
+        .code-container code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .keyword { color: #c678dd; }
+        .string { color: #98c379; }
+        .comment { color: #5c6370; font-style: italic; }
+        .number { color: #d19a66; }
+        .function { color: #61afef; }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        .toc {
+            background: #f9f9f9;
+            padding: 20px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            margin-bottom: 40px;
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .toc ol {
+            margin-left: 20px;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+            color: #666;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .snippet {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>VoteSphere</h1>
+            <p>Secure Online Voting Platform - Code Report</p>
+        </div>
+        
+        <!-- Project Info -->
+        <div class="project-info">
+            <h2>📋 Project Overview</h2>
+            <p><strong>Project Name:</strong> VoteSphere</p>
+            <p><strong>Type:</strong> Secure Online Voting Platform</p>
+            <p><strong>Frontend:</strong> React 19 + Vite + Tailwind CSS</p>
+            <p><strong>Backend:</strong> Node.js + Express.js + MongoDB</p>
+            <p><strong>Authentication:</strong> JWT with bcrypt password hashing</p>
+            <p><strong>Key Features:</strong> Real-time voting, Live results, Role-based access, Audit trail</p>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ol>
+                <li>User Schema - Database Model</li>
+                <li>Election Schema - Database Model</li>
+                <li>Vote Schema - Database Model</li>
+                <li>Authentication Controller - Register & Login</li>
+                <li>Vote Controller - Cast Vote Logic</li>
+                <li>Authentication Middleware - JWT Protection</li>
+                <li>API Service - Axios Configuration</li>
+                <li>Auth Context - Frontend State Management</li>
+                <li>useAuth Hook - Custom React Hook</li>
+                <li>Async Handler - Error Handling Wrapper</li>
+            </ol>
+        </div>
+        
+        <!-- Snippet 1 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>1️⃣ User Schema - Database Model</h3>
+            </div>
+            <div class="snippet-description">
+                Backend MongoDB Mongoose model for user management with password hashing and authentication methods. Located in: <code>server/models/User.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> mongoose <span class="keyword">from</span> <span class="string">"mongoose"</span>;
+<span class="keyword">import</span> bcrypt <span class="keyword">from</span> <span class="string">"bcryptjs"</span>;
+
+<span class="keyword">const</span> userSchema = <span class="keyword">new</span> mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [<span class="keyword">true</span>, <span class="string">"Name is required"</span>],
+      trim: <span class="keyword">true</span>,
+      minlength: <span class="number">2</span>,
+      maxlength: <span class="number">100</span>,
+    },
+    email: {
+      type: String,
+      required: [<span class="keyword">true</span>, <span class="string">"Email is required"</span>],
+      unique: <span class="keyword">true</span>,
+      lowercase: <span class="keyword">true</span>,
+    },
+    password: {
+      type: String,
+      required: [<span class="keyword">true</span>, <span class="string">"Password is required"</span>],
+      minlength: <span class="number">6</span>,
+      select: <span class="keyword">false</span>,
+    },
+    role: {
+      type: String,
+      enum: [<span class="string">"user"</span>, <span class="string">"admin"</span>],
+      default: <span class="string">"user"</span>,
+    },
+  },
+  { timestamps: <span class="keyword">true</span> }
+);
+
+<span class="comment">// Hash password before saving</span>
+userSchema.pre(<span class="string">"save"</span>, <span class="keyword">async</span> <span class="keyword">function</span> (next) {
+  <span class="keyword">if</span> (!<span class="keyword">this</span>.isModified(<span class="string">"password"</span>)) <span class="keyword">return</span> next();
+  <span class="keyword">const</span> salt = <span class="keyword">await</span> bcrypt.genSalt(<span class="number">10</span>);
+  <span class="keyword">this</span>.password = <span class="keyword">await</span> bcrypt.hash(<span class="keyword">this</span>.password, salt);
+  <span class="keyword">return</span> next();
+});
+
+<span class="comment">// Compare password method</span>
+userSchema.methods.comparePassword = <span class="keyword">async</span> <span class="keyword">function</span> (candidatePassword) {
+  <span class="keyword">return</span> bcrypt.compare(candidatePassword, <span class="keyword">this</span>.password);
+};</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 2 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>2️⃣ Election Schema - Database Model</h3>
+            </div>
+            <div class="snippet-description">
+                MongoDB schema for managing elections with multiple candidates, dates, and status tracking. Located in: <code>server/models/Election.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> mongoose <span class="keyword">from</span> <span class="string">"mongoose"</span>;
+
+<span class="keyword">const</span> candidateSchema = <span class="keyword">new</span> mongoose.Schema(
+  {
+    name: { type: String, required: <span class="keyword">true</span>, trim: <span class="keyword">true</span> },
+    image: { type: String, default: <span class="string">""</span> },
+    description: { type: String, default: <span class="string">""</span>, trim: <span class="keyword">true</span> },
+    votes: { type: Number, default: <span class="number">0</span>, min: <span class="number">0</span> },
+  },
+  { _id: <span class="keyword">false</span> }
+);
+
+<span class="keyword">const</span> electionSchema = <span class="keyword">new</span> mongoose.Schema(
+  {
+    title: { type: String, required: <span class="keyword">true</span>, trim: <span class="keyword">true</span>, maxlength: <span class="number">160</span> },
+    description: { type: String, required: <span class="keyword">true</span>, trim: <span class="keyword">true</span>, maxlength: <span class="number">1000</span> },
+    candidates: {
+      type: [candidateSchema],
+      validate: {
+        validator: (value) => Array.isArray(value) && value.length >= <span class="number">2</span>,
+        message: <span class="string">"Election must have at least two candidates."</span>,
+      },
+    },
+    startDate: { type: Date, required: <span class="keyword">true</span> },
+    endDate: { type: Date, required: <span class="keyword">true</span> },
+    isActive: { type: Boolean, default: <span class="keyword">true</span> },
+  },
+  { timestamps: <span class="keyword">true</span> }
+);
+
+<span class="comment">// Index for efficient queries</span>
+electionSchema.index({ isActive: <span class="number">1</span>, startDate: <span class="number">1</span>, endDate: <span class="number">1</span> });</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 3 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>3️⃣ Vote Schema - Database Model</h3>
+            </div>
+            <div class="snippet-description">
+                MongoDB schema for recording votes with user and election references. Ensures one vote per user per election. Located in: <code>server/models/Vote.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> mongoose <span class="keyword">from</span> <span class="string">"mongoose"</span>;
+
+<span class="keyword">const</span> voteSchema = <span class="keyword">new</span> mongoose.Schema(
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: <span class="string">"User"</span>,
+      required: <span class="keyword">true</span>
+    },
+    election: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: <span class="string">"Election"</span>,
+      required: <span class="keyword">true</span>
+    },
+    candidateIndex: {
+      type: Number,
+      required: <span class="keyword">true</span>,
+      min: <span class="number">0</span>
+    }
+  },
+  { timestamps: <span class="keyword">true</span> }
+);
+
+<span class="comment">// Unique constraint: one vote per user per election</span>
+voteSchema.index({ user: <span class="number">1</span>, election: <span class="number">1</span> }, { unique: <span class="keyword">true</span> });
+
+<span class="keyword">const</span> Vote = mongoose.model(<span class="string">"Vote"</span>, voteSchema);</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 4 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>4️⃣ Authentication Controller - Register & Login</h3>
+            </div>
+            <div class="snippet-description">
+                Backend controller handling user registration and login with JWT token generation. Located in: <code>server/controllers/authController.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> jwt <span class="keyword">from</span> <span class="string">"jsonwebtoken"</span>;
+<span class="keyword">import</span> User <span class="keyword">from</span> <span class="string">"../models/User.js"</span>;
+
+<span class="keyword">const</span> <span class="function">generateToken</span> = (id) => {
+  <span class="keyword">const</span> secret = process.env.JWT_SECRET;
+  <span class="keyword">const</span> expiresIn = process.env.JWT_EXPIRES_IN || <span class="string">"7d"</span>;
+  <span class="keyword">return</span> jwt.sign({ id }, secret, { expiresIn });
+};
+
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">register</span> = <span class="keyword">async</span> (req, res) => {
+  <span class="keyword">const</span> { name, email, password } = req.body;
+
+  <span class="keyword">if</span> (!name || !email || !password) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.badRequest(<span class="string">"Name, email, and password required."</span>);
+  }
+
+  <span class="keyword">const</span> existingUser = <span class="keyword">await</span> User.findOne({ email });
+  <span class="keyword">if</span> (existingUser) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.badRequest(<span class="string">"Email already in use."</span>);
+  }
+
+  <span class="keyword">const</span> user = <span class="keyword">await</span> User.create({ name, email, password });
+
+  res.status(<span class="number">201</span>).json({
+    user: { id: user._id, name: user.name, email: user.email, role: user.role },
+    token: <span class="function">generateToken</span>(user._id)
+  });
+};
+
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">login</span> = <span class="keyword">async</span> (req, res) => {
+  <span class="keyword">const</span> { email, password } = req.body;
+
+  <span class="keyword">const</span> user = <span class="keyword">await</span> User.findOne({ email }).select(<span class="string">"+password"</span>);
+  <span class="keyword">if</span> (!user) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.unauthorized(<span class="string">"Invalid credentials."</span>);
+  }
+
+  <span class="keyword">const</span> isMatch = <span class="keyword">await</span> user.comparePassword(password);
+  <span class="keyword">if</span> (!isMatch) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.unauthorized(<span class="string">"Invalid credentials."</span>);
+  }
+
+  res.status(<span class="number">200</span>).json({
+    user: { id: user._id, name: user.name, email: user.email, role: user.role },
+    token: <span class="function">generateToken</span>(user._id)
+  });
+};</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 5 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>5️⃣ Vote Controller - Cast Vote Logic</h3>
+            </div>
+            <div class="snippet-description">
+                Backend controller for casting votes with validation checks: election status, candidate validity, and data integrity. Located in: <code>server/controllers/voteController.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">export</span> <span class="keyword">const</span> <span class="function">castVote</span> = <span class="keyword">async</span> (req, res) => {
+  <span class="keyword">const</span> { electionId, candidateIndex } = req.body;
+  <span class="keyword">const</span> userId = req.user?._id;
+
+  <span class="keyword">if</span> (!userId) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.unauthorized(<span class="string">"User not authenticated."</span>);
+  }
+
+  <span class="keyword">if</span> (!mongoose.Types.ObjectId.isValid(electionId)) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.badRequest(<span class="string">"Invalid election ID."</span>);
+  }
+
+  <span class="keyword">const</span> parsedIndex = Number(candidateIndex);
+  <span class="keyword">if</span> (!Number.isInteger(parsedIndex) || parsedIndex < <span class="number">0</span>) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.badRequest(<span class="string">"Invalid candidate index."</span>);
+  }
+
+  <span class="keyword">const</span> election = <span class="keyword">await</span> Election.findById(electionId);
+  <span class="keyword">if</span> (!election) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.notFound(<span class="string">"Election not found."</span>);
+  }
+
+  <span class="comment">// Validate election is active</span>
+  <span class="keyword">const</span> now = <span class="keyword">new</span> Date();
+  <span class="keyword">if</span> (!election.isActive || now < election.startDate || now > election.endDate) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.badRequest(<span class="string">"Election is not active."</span>);
+  }
+
+  <span class="keyword">if</span> (parsedIndex >= election.candidates.length) {
+    <span class="keyword">throw</span> <span class="function">ApiError</span>.badRequest(<span class="string">"Candidate index out of range."</span>);
+  }
+  
+  <span class="comment">// Create and save vote record</span>
+  <span class="keyword">const</span> vote = <span class="keyword">await</span> Vote.create({ user: userId, election: electionId, candidateIndex: parsedIndex });
+  
+  res.status(<span class="number">201</span>).json({ message: <span class="string">"Vote cast successfully"</span>, vote });
+};</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 6 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>6️⃣ Authentication Middleware - JWT Protection</h3>
+            </div>
+            <div class="snippet-description">
+                Express middleware for verifying JWT tokens and protecting routes. Ensures only authenticated users can access protected endpoints. Located in: <code>server/middleware/auth.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> jwt <span class="keyword">from</span> <span class="string">"jsonwebtoken"</span>;
+<span class="keyword">import</span> User <span class="keyword">from</span> <span class="string">"../models/User.js"</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">protect</span> = <span class="keyword">async</span> (req, res, next) => {
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> authHeader = req.headers.authorization || <span class="string">""</span>;
+    <span class="keyword">const</span> token = authHeader.startsWith(<span class="string">"Bearer "</span>) 
+      ? authHeader.split(<span class="string">" "</span>)[<span class="number">1</span>] 
+      : <span class="keyword">null</span>;
+
+    <span class="keyword">if</span> (!token) {
+      <span class="keyword">return</span> res.status(<span class="number">401</span>).json({ message: <span class="string">"Not authorized, token missing."</span> });
+    }
+
+    <span class="keyword">const</span> decoded = jwt.verify(token, process.env.JWT_SECRET);
+    <span class="keyword">const</span> user = <span class="keyword">await</span> User.findById(decoded.id).select(<span class="string">"-password"</span>);
+
+    <span class="keyword">if</span> (!user) {
+      <span class="keyword">return</span> res.status(<span class="number">401</span>).json({ message: <span class="string">"Not authorized, user not found."</span> });
+    }
+
+    req.user = user;
+    <span class="keyword">return</span> next();
+  } <span class="keyword">catch</span> (error) {
+    <span class="keyword">return</span> res.status(<span class="number">401</span>).json({ message: <span class="string">"Not authorized, token invalid."</span> });
+  }
+};
+
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">adminOnly</span> = (req, res, next) => {
+  <span class="keyword">if</span> (!req.user || req.user.role !== <span class="string">"admin"</span>) {
+    <span class="keyword">return</span> res.status(<span class="number">403</span>).json({ message: <span class="string">"Admin access required."</span> });
+  }
+  <span class="keyword">return</span> next();
+};</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 7 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>7️⃣ API Service - Axios Configuration</h3>
+            </div>
+            <div class="snippet-description">
+                Frontend API service setup with axios, includes request interceptor for JWT authentication tokens. Located in: <code>src/services/api.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> axios <span class="keyword">from</span> <span class="string">"axios"</span>;
+
+<span class="keyword">const</span> API_BASE_URL = import.meta.env.VITE_API_BASE_URL || <span class="string">"http://localhost:5000/api"</span>;
+<span class="keyword">const</span> TOKEN_KEY = <span class="string">"votingapp-token"</span>;
+
+<span class="keyword">const</span> api = axios.create({
+  baseURL: API_BASE_URL,
+  withCredentials: <span class="keyword">true</span>,
+});
+
+<span class="comment">// Request interceptor to attach JWT token</span>
+api.interceptors.request.use((config) => {
+  <span class="keyword">const</span> token = window.localStorage.getItem(TOKEN_KEY);
+  <span class="keyword">if</span> (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  <span class="keyword">return</span> config;
+});
+
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">setAuthToken</span> = (token) => {
+  <span class="keyword">if</span> (token) {
+    window.localStorage.setItem(TOKEN_KEY, token);
+  } <span class="keyword">else</span> {
+    window.localStorage.removeItem(TOKEN_KEY);
+  }
+};
+
+<span class="keyword">export</span> <span class="keyword">default</span> api;</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 8 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>8️⃣ Auth Context - Frontend State Management</h3>
+            </div>
+            <div class="snippet-description">
+                React Context for managing authentication state globally. Handles user login/logout, token persistence, and auth loading. Located in: <code>src/context/AuthContext.jsx</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> { createContext, useCallback, useEffect, useMemo, useState } <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> api, { setAuthToken } <span class="keyword">from</span> <span class="string">"../services/api"</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> AuthContext = <span class="function">createContext</span>(<span class="keyword">null</span>);
+
+<span class="keyword">const</span> USER_KEY = <span class="string">"votingapp-user"</span>;
+<span class="keyword">const</span> TOKEN_KEY = <span class="string">"votingapp-token"</span>;
+
+<span class="keyword">const</span> <span class="function">getStoredUser</span> = () => {
+  <span class="keyword">if</span> (<span class="keyword">typeof</span> window === <span class="string">"undefined"</span>) <span class="keyword">return</span> <span class="keyword">null</span>;
+  <span class="keyword">const</span> stored = window.localStorage.getItem(USER_KEY);
+  <span class="keyword">return</span> stored ? JSON.parse(stored) : <span class="keyword">null</span>;
+};
+
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">AuthProvider</span> = ({ children }) => {
+  <span class="keyword">const</span> [user, setUser] = useState(<span class="function">getStoredUser</span>);
+  <span class="keyword">const</span> [authLoading, setAuthLoading] = useState(<span class="keyword">true</span>);
+
+  <span class="keyword">const</span> <span class="function">persistUser</span> = useCallback((nextUser) => {
+    <span class="keyword">if</span> (<span class="keyword">typeof</span> window === <span class="string">"undefined"</span>) <span class="keyword">return</span>;
+    <span class="keyword">if</span> (nextUser) {
+      window.localStorage.setItem(USER_KEY, JSON.stringify(nextUser));
+    } <span class="keyword">else</span> {
+      window.localStorage.removeItem(USER_KEY);
+    }
+  }, []);
+
+  useEffect(() => {
+    <span class="keyword">const</span> token = window.localStorage.getItem(TOKEN_KEY);
+    <span class="keyword">if</span> (!token) {
+      setAuthLoading(<span class="keyword">false</span>);
+      <span class="keyword">return</span>;
+    }
+    
+    <span class="function">setAuthToken</span>(token);
+  }, []);
+
+  <span class="keyword">return</span> (
+    &lt;AuthContext.Provider value={{ user, setUser, authLoading, persistUser }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+};</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 9 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>9️⃣ useAuth Hook - Custom React Hook</h3>
+            </div>
+            <div class="snippet-description">
+                Custom React hook for accessing authentication context in components. Provides TypeScript safety and prevents misuse outside of AuthProvider. Located in: <code>src/hooks/useAuth.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">import</span> { useContext } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { AuthContext } <span class="keyword">from</span> <span class="string">'../context/AuthContext'</span>;
+
+<span class="keyword">const</span> <span class="function">useAuth</span> = () => {
+  <span class="keyword">const</span> context = <span class="function">useContext</span>(AuthContext);
+  
+  <span class="keyword">if</span> (!context) {
+    <span class="keyword">throw</span> <span class="keyword">new</span> Error(<span class="string">'useAuth must be used within an AuthProvider.'</span>);
+  }
+  
+  <span class="keyword">return</span> context;
+};
+
+<span class="keyword">export</span> <span class="keyword">default</span> <span class="function">useAuth</span>;</pre></code>
+            </div>
+        </div>
+        
+        <!-- Snippet 10 -->
+        <div class="snippet">
+            <div class="snippet-header">
+                <h3>🔟 Async Handler - Error Handling Wrapper</h3>
+            </div>
+            <div class="snippet-description">
+                Backend utility function for wrapping async controllers to catch errors and pass them to error middleware. Eliminates try-catch boilerplate. Located in: <code>server/utils/asyncHandler.js</code>
+            </div>
+            <div class="code-container">
+                <code><pre><span class="keyword">const</span> <span class="function">asyncHandler</span> = (handler) => {
+  <span class="keyword">return</span> (req, res, next) => {
+    Promise.resolve(<span class="function">handler</span>(req, res, next)).catch(next);
+  };
+};
+
+<span class="keyword">export</span> <span class="keyword">default</span> <span class="function">asyncHandler</span>;
+
+<span class="comment">// Usage Example:</span>
+<span class="comment">// export const register = asyncHandler(async (req, res) => {</span>
+<span class="comment">//   const user = await User.create(req.body);</span>
+<span class="comment">//   res.status(201).json(user);</span>
+<span class="comment">// });</span>
+<span class="comment">// Any thrown errors automatically go to error middleware</span></pre></code>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>VoteSphere - Code Analysis Report</p>
+            <p>Generated for Project Documentation</p>
+            <p>© 2026 - All Rights Reserved</p>
+        </div>
+    </div>
+</body>
+</html>
